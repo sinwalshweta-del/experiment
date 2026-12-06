@@ -95,15 +95,15 @@ const standing = (publish: boolean) =>
 // Personalised sticker pack (boards 31 and 32): a sealed envelope image and a Download & stick button.
 const DEFAULT_BLURB =
   "Download it now and take back what’s yours: your peace, your standards, your playlist. It’s time to let go of what no longer serves you. Let the glow-up begin.";
-const packBlock = (token: string, title: string, blurb?: string) =>
+const packBlock = (token: string, title: string, blurb?: string, inside?: string, cta?: string) =>
   `<div style="background:#FBF3E6;border:2px solid #17121C;border-radius:14px;padding:18px 18px 22px;margin:18px 0;text-align:center">` +
-  `<img src="${SITE}/packs/${token}/email-gift.png" width="420" alt="A free sticker pack, made from your story: ${esc(title)}" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto 10px;border:0"/>` +
+  `<img src="${SITE}/packs/${token}/email-gift.png" width="420" alt="A free gift, made from your story: ${esc(title)}" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto 10px;border:0"/>` +
   `<p style="margin:0 0 18px;font-size:15px;line-height:1.5;color:#3d3a40">${esc(blurb?.trim() || DEFAULT_BLURB)}</p>` +
-  `<a href="${SITE}/pack/${token}" style="display:inline-block;background:#FF3E9A;border:2.5px solid #17121C;border-radius:999px;padding:13px 26px;font-weight:bold;font-size:18px;color:#17121C;text-decoration:none">Download &amp; stick${ARROW}</a>` +
-  `<p style="margin:14px 0 0;font-size:13px;color:#5F5866">3 stickers and a little note inside. No peeking till you open it.</p></div>`;
+  `<a href="${SITE}/pack/${token}" style="display:inline-block;background:#FF3E9A;border:2.5px solid #17121C;border-radius:999px;padding:13px 26px;font-weight:bold;font-size:18px;color:#17121C;text-decoration:none">${esc(cta?.trim() || "Download & stick")}${ARROW}</a>` +
+  `<p style="margin:14px 0 0;font-size:13px;color:#5F5866">${esc(inside?.trim() || "3 stickers and a little note inside. No peeking till you open it.")}</p></div>`;
 
 type Story = { id: string; publish: boolean; title: string | null; answers: Answers | null; created_at: string };
-function build(kind: string, st: Story, note?: string, reason?: string, pack?: { token: string; title: string; blurb?: string }) {
+function build(kind: string, st: Story, note?: string, reason?: string, pack?: { token: string; title: string; blurb?: string; inside?: string; cta?: string }) {
   const publish = st.publish, storyId = st.id;
   const card = (label: string) => storyCard(label, st.title ?? "Your story", st.answers ?? {}, st.created_at);
   if (kind === "approved" && pack) {
@@ -112,7 +112,7 @@ function build(kind: string, st: Story, note?: string, reason?: string, pack?: {
       html: shell(
         standing(publish) +
           (note?.trim() ? p(esc(note.trim())) : "") +
-          packBlock(pack.token, pack.title, pack.blurb) + card("Your story") + feedback(storyId),
+          packBlock(pack.token, pack.title, pack.blurb, pack.inside, pack.cta) + card("Your story") + feedback(storyId),
       ),
     };
   }
@@ -159,7 +159,7 @@ Deno.serve(async (req) => {
   const { data: me } = await asCaller.auth.getUser();
   if (!me.user) return json(401, { error: "sign in first" });
 
-  let body: { story_id?: string; kind?: string; note?: string; reason?: string; pack_token?: string; pack_title?: string; pack_blurb?: string };
+  let body: { story_id?: string; kind?: string; note?: string; reason?: string; pack_token?: string; pack_title?: string; pack_blurb?: string; pack_inside?: string; pack_cta?: string };
   try {
     body = await req.json();
   } catch {
@@ -171,7 +171,7 @@ Deno.serve(async (req) => {
   if (!story_id || !["approved", "not_used", "taken_down"].includes(kind ?? "")) return json(400, { error: "bad request" });
   const pack =
     kind === "approved" && body.pack_token && /^[A-Za-z0-9]{16,40}$/.test(body.pack_token)
-      ? { token: body.pack_token, title: (body.pack_title ?? "your sticker pack").slice(0, 80), blurb: body.pack_blurb?.slice(0, 300) }
+      ? { token: body.pack_token, title: (body.pack_title ?? "your sticker pack").slice(0, 80), blurb: body.pack_blurb?.slice(0, 300), inside: body.pack_inside?.slice(0, 160), cta: body.pack_cta?.slice(0, 40) }
       : undefined;
 
   const { data: story } = await admin.from("stories").select("id, user_id, status, publish, title, answers, created_at").eq("id", story_id).maybeSingle();

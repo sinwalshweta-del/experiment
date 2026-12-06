@@ -17,6 +17,15 @@ export type Pack = {
   zip: string;
   /** The line under the envelope in the approval email. */
   emailBlurb: string;
+  /** Optional wording for packs that are not stickers (e.g. keepsakes). Defaults keep the sticker wording. */
+  copy?: {
+    subtitle?: string;
+    reveal?: string;
+    sheet?: string;
+    footnote?: string;
+    emailInside?: string;
+    emailCta?: string;
+  };
 };
 
 export const PACKS: Pack[] = [
@@ -96,6 +105,40 @@ export const PACKS: Pack[] = [
     zip: "a-whole-lot-of-human.zip",
     emailBlurb:
       "Download it now: three little keepsakes for your feelings, your spark and your own good company.",
+  },
+  {
+    token: "SNvDbJP5eGLurcQnEjOuDg",
+    // 13 Nov story (Claude Design board 72). Test story first for the dry run.
+    storyIds: ["c773f0f0-bb02-44b6-a1f6-64cc5680cf9c"],
+    title: "A little something from the Good Times.",
+    kicker: "A little something from the",
+    tagline: "Three little keepsakes, made just for you.",
+    letter: {
+      greeting: "Hey Divyanshi!",
+      paragraphs: [
+        "Your story made us smile. Cute dates, long chats and lots of laughs!",
+        "I wanted to put together a little something to celebrate the good bits, along with a Go-Out Kit for whatever comes next.",
+        "So, gloss on, plans open. Go somewhere, try something, have a laugh and keep collecting good stories!",
+        "Hope this makes you smile.",
+      ],
+      sign: "With love,\nTeam GATHER",
+    },
+    stickers: [
+      { file: "good-times-memory-box.png", name: "The Good Times memory box" },
+      { file: "go-out-kit.png", name: "The Go-Out Kit" },
+      { file: "mixed-signals-mixtape.png", name: "The Mixed Signals mixtape" },
+    ],
+    zip: "the-good-times.zip",
+    emailBlurb:
+      "Open it now: a memory box for the good times, a Go-Out Kit for whatever comes next, and a mixtape that's still a great tape.",
+    copy: {
+      subtitle: "Three little keepsakes, made from your story.",
+      reveal: "See your keepsakes",
+      sheet: "The whole collection",
+      footnote: "Save them, print them or keep them on your phone. They're yours.",
+      emailInside: "3 keepsakes and a little note inside. No peeking till you open it.",
+      emailCta: "Download & open",
+    },
   },
 ];
 
