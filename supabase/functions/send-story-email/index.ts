@@ -49,13 +49,13 @@ const changed = p(`<span style="font-size:15px">Changed your mind? You can take 
 
 // One-tap feeling (board 32). The story id only proves the email was real; it is never saved with the answer.
 const FEEL = ["ugh", "meh", "it was okay", "felt good", "lowkey healing"];
-const feedback = (storyId: string) =>
+const feedback = (storyId: string, me = false) =>
   `<div style="border-top:1px dashed #D9CCB8;margin:22px 0 0;padding-top:18px">` +
   `<p style="margin:0 0 12px;font-weight:bold;font-size:16px">One tiny favour: how did sharing your story feel?</p><p style="margin:0">` +
   FEEL.map((f, i) =>
     `<a href="${SITE}/feedback?s=${storyId}&f=${i + 1}" style="display:inline-block;margin:0 6px 8px 0;border:2px solid #17121C;border-radius:999px;padding:7px 13px;font-weight:bold;font-size:13px;color:#17121C;text-decoration:none;background:${i === 4 ? "#FF3E9A" : "#FFFFFF"}">${f}</a>`,
   ).join("") +
-  `</p><p style="margin:4px 0 0;font-size:12px;color:#8A7A88">One tap is enough. It helps us make GATHER better for the next person.</p></div>`;
+  `</p><p style="margin:4px 0 0;font-size:12px;color:#8A7A88">One tap is enough. It helps ${me ? "me" : "us"} make GATHER better for the next person.</p></div>`;
 
 // Their own story, folded at the bottom of the email (board 38). Only ever sent to the person who wrote it.
 type Answers = Record<string, unknown>;
@@ -86,11 +86,14 @@ function storyCard(label: string, title: string, a: Answers, sharedAt: string) {
     (rows ? `<table style="border-collapse:collapse;width:100%;font-size:14px;line-height:1.4;margin:0">${rows}</table>` : "") +
     (story ? sub("WHAT YOU WROTE") + quote(story) : "") + (refl ? sub("LOOKING BACK") + quote(refl) : "") + `</div></details></div>`;
 }
-const standing = (publish: boolean) =>
+// me = true speaks as "I" (the personal pack email); the other emails stay "we".
+const standing = (publish: boolean, me = false) =>
   p("Your story is approved, and it already counts in the insights.") +
   p(publish
-    ? "It isn’t public yet. You said yes to publishing, so it’ll go up on GATHER when we open stories to everyone. Before it does, we’ll remove anything that could identify you or the other person, like names or places."
-    : "It will never be public on GATHER, because you asked us not to publish it.");
+    ? me
+      ? "It isn’t public yet. You said yes to publishing, so it’ll go up on GATHER when stories open to everyone. Before it does, I’ll remove anything that could identify you or the other person, like names or places."
+      : "It isn’t public yet. You said yes to publishing, so it’ll go up on GATHER when we open stories to everyone. Before it does, we’ll remove anything that could identify you or the other person, like names or places."
+    : `It will never be public on GATHER, because you asked ${me ? "me" : "us"} not to publish it.`);
 
 // Personalised sticker pack (boards 31 and 32): a sealed envelope image and a Download & stick button.
 const DEFAULT_BLURB =
@@ -108,11 +111,11 @@ function build(kind: string, st: Story, note?: string, reason?: string, pack?: {
   const card = (label: string) => storyCard(label, st.title ?? "Your story", st.answers ?? {}, st.created_at);
   if (kind === "approved" && pack) {
     return {
-      subject: "your story’s in. we made you something",
+      subject: "your story’s in. I made you something",
       html: shell(
-        standing(publish) +
+        standing(publish, true) +
           (note?.trim() ? p(esc(note.trim())) : "") +
-          packBlock(pack.token, pack.title, pack.blurb, pack.inside, pack.cta) + card("Your story") + feedback(storyId),
+          packBlock(pack.token, pack.title, pack.blurb, pack.inside, pack.cta) + card("Your story") + feedback(storyId, true),
       ),
     };
   }

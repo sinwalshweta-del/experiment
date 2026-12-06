@@ -116,7 +116,7 @@ export const PACKS: Pack[] = [
     letter: {
       greeting: "Hey Divyanshi!",
       paragraphs: [
-        "Your story made us smile. Cute dates, long chats and lots of laughs!",
+        "Your story made me smile. Cute dates, long chats and lots of laughs!",
         "I wanted to put together a little something to celebrate the good bits, along with a Go-Out Kit for whatever comes next.",
         "So, gloss on, plans open. Go somewhere, try something, have a laugh and keep collecting good stories!",
         "Hope this makes you smile.",
