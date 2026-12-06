@@ -108,8 +108,8 @@ export const PACKS: Pack[] = [
   },
   {
     token: "SNvDbJP5eGLurcQnEjOuDg",
-    // 13 Nov story (Claude Design board 72). Test story first for the dry run.
-    storyIds: ["c773f0f0-bb02-44b6-a1f6-64cc5680cf9c"],
+    // 13 Nov story (Claude Design board 72), plus Shweta's test story
+    storyIds: ["43ab034e-0f18-42ad-b849-fc314ad51bda", "c773f0f0-bb02-44b6-a1f6-64cc5680cf9c"],
     title: "A little something from the Good Times.",
     kicker: "A little something from the",
     tagline: "Three little keepsakes, made just for you.",
