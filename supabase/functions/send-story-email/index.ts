@@ -111,7 +111,8 @@ function build(kind: string, st: Story, note?: string, reason?: string, pack?: {
       subject: "your story’s in. we made you something",
       html: shell(
         standing(publish) +
-          (note?.trim() ? p(`${esc(note.trim())} While we were reading your story, we made you something.`) : p("While we were reading your story, we made you something.")) +
+          (note?.trim() ? p(esc(note.trim())) : "") +
+          p("While we were reading your story, we made you something.") +
           packBlock(pack.token, pack.title, pack.blurb) + card("Your story") + feedback(storyId),
       ),
     };

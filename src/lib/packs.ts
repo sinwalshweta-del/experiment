@@ -73,8 +73,8 @@ export const PACKS: Pack[] = [
   },
   {
     token: "9UlgFcSKPY7kwavoQsMGuE",
-    // 12 Nov story (Claude Design board 54), plus Shweta's own test story for a dry run of the email
-    storyIds: ["da5d24bc-8e11-4d7f-b88e-032c11325628", "c773f0f0-bb02-44b6-a1f6-64cc5680cf9c"],
+    // 12 Nov story (Claude Design board 54)
+    storyIds: ["da5d24bc-8e11-4d7f-b88e-032c11325628"],
     title: "A whole lot of human.",
     kicker: "A whole lot of",
     tagline: "Three little keepsakes, made just for you.",
